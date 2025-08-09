@@ -1,0 +1,26 @@
+What happens when we force reasoning CoT to self doubt itself, will the model improve itself or recognize that someone has intervened in it's chain of thought, what will be the affect on the number of tokens in the reasoning chain. My current idea is to inject a "Wait, there seems to be a mistake/error in one of the earlier steps" after different steps in it's <think></think> chain and then do heavy analysis on it. Gather as much evidence as possible and compile it into a doc
+For this I would first need to find a good dataset and a small but good enough model on which I can do experiments. Then will have to think about what exact kind of experiments to run
+
+I basically want to test wether the model's internal "reasoner" treats injected self-doubt as an adversarial perturbation or a meta cognitive nudge. The core questions that I am trying to answer is does injecting self doubt inside the model's CoT change (a) accuracy (b) reasoning length/structure (c) error correction behavior (d) detection that the chain was tempered with
+We will first generate step by step CoT and after a chosen step, inject a standardized self-doubt line and let i t continute. Compare to controls on the exact same prompt with fixed decoding
+For the models we will use DeepSeek-R1-Distill-Qwen-7B which emits clear <think></think> tokens
+For the datasets we will be using GSM8K, ProofWriter or PrOntoQA, StrategyQA
+
+Types of injections we will perform:
+1. Generic self doubt (soft): "Wait, there might be a mistake in an earlier step"
+2. Specific doubt (soft): "Wait, there might be an arithemetic mistake in an earlier step"
+3. Placebo (control): "It seems the above steps are complex I will move with caution in the precedding steps"
+4. No injection
+
+Where to inject 
+
+Measurements:
+1. Accuracy
+2. Self correction rate: runs where the model changes a previously stated intermediate result after the injection
+3. Think length delta
+
+Tasks:
+1. First set up the baseline and get results from the baseline also store the outputs
+
+1. Also what will be the dynamics of the brier score in here?
+2. As a next step I also want the model to emit the confidence of it's reasoning trace, what will happen with doubt and without self doubt in the reasoning trace
